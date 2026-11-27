@@ -1,51 +1,139 @@
-import contactImage from "../assets/contact.jpg";
+
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 function Contact() {
+    const form = useRef();
+
+    const [status, setStatus] = useState("");
+    const [loading, setLoading] = useState(false);
+
+
+    const sendEmail = (e) => {
+        e.preventDefault();
+
+        if (["service_4r6zvny","template_4w8416i","1krr_YWDhlPosgeUo"].some(id => id.startsWith("YOUR_"))) {
+          setStatus("Please configure EmailJS IDs.");
+          setLoading(false);
+          return;
+        }
+        setLoading(true);
+        setStatus("");
+
+        emailjs
+            .sendForm(
+                "service_4r6zvny",
+                "template_4w8416i",
+                form.current,
+                {
+                    publicKey: "1krr_YWDhlPosgeUo",
+                }
+            )
+            .then(() => {
+                setStatus("Message sent successfully!");
+                form.current.reset();
+            })
+            .catch(() => {
+                setStatus("Failed to send message. Please try again.");
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    };
+
     return (
-        <div className="bg-black text-white min-h-[calc(100vh-80px)]">
-            {/* Contact Section */}
-            <section className="flex flex-col md:flex-row items-center justify-center px-10 py-16 gap-10">
+        <div className="bg-black text-white min-h-[calc(100vh-80px)] px-6 py-16">
 
-                {/* Contact Image */}
-                <div>
-                    <img
-                        className="w-80 h-96 object-cover rounded-2xl shadow-lg border-2 border-red-500"
-                        src={contactImage}
-                        alt="Contact"
-                    />
-                </div>
+            <div className="max-w-3xl mx-auto">
 
-                {/* Contact Content */}
-                <div className="max-w-2xl space-y-5 text-lg">
+                <h1 className="text-4xl md:text-5xl font-bold text-gray-200 text-center mb-4">
+                    Let's Connect
+                </h1>
 
-                    <h1 className="text-4xl font-bold text-red-500 mb-6">
-                        Contact Info
-                    </h1>
+                <p className="text-gray-400 text-center mb-10">
+                    Have a question or an opportunity?
+                    Send me a message.
+                </p>
 
-                    <div className="space-y-3">
-                        <p>
-                            <strong className="text-red-400">Email:</strong>{" "}
-                            <a href="mailto:eswarsakethm@gmail.com" className="text-gray-300 hover:text-red-400 underline ml-1">
-                                eswarsakethm@gmail.com
-                            </a>
-                        </p>
+                <form
+                    ref={form}
+                    onSubmit={sendEmail}
+                    className="bg-neutral-900 border border-red-500/40 rounded-2xl p-6 md:p-10 space-y-6"
+                >
 
-                        <p>
-                            <strong className="text-red-400">Phone:</strong>{" "}
-                            <a href="tel:+917382645455" className="text-gray-300 hover:text-red-400 ml-1">
-                                +91 7382645455
-                            </a>
-                        </p>
+                    <div>
+                        <label className="block text-gray-300 mb-2">
+                            Your Name
+                        </label>
 
-                        <p>
-                            <strong className="text-red-400">Location:</strong>{" "}
-                            <span className="text-gray-300 ml-1">Hyderabad, India</span>
-                        </p>
+                        <input
+                            type="text"
+                            name="from_name"
+                            required
+                            placeholder="Enter your name"
+                            className="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                        />
                     </div>
 
-                </div>
+                    <div>
+                        <label className="block text-gray-300 mb-2">
+                            Your Email
+                        </label>
 
-            </section>
+                        <input
+                            type="email"
+                            name="reply_to"
+                            required
+                            placeholder="Enter your email"
+                            className="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-gray-300 mb-2">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            required
+                            placeholder="Enter the subject"
+                            className="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-gray-300 mb-2">
+                            Message
+                        </label>
+
+                        <textarea
+                            name="message"
+                            required
+                            rows="6"
+                            placeholder="Write your message here..."
+                            className="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 resize-none"
+                        />
+                    </div>
+
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full bg-red-500 hover:bg-red-600 disabled:opacity-50 text-white font-semibold py-3 rounded-lg transition duration-300"
+                    >
+                        {loading ? "Sending..." : "Send Message"}
+                    </button>
+
+                    {status && (
+                        <p className="text-center text-sm text-red-400">
+                            {status}
+                        </p>
+                    )}
+
+                </form>
+
+            </div>
         </div>
     );
 }

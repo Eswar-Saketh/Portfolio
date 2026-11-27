@@ -4,7 +4,7 @@ function MyProjects() {
         {
             title: "STARSHIP 3D — Spaceship Experience",
             tech: "React • Three.js • React Three Fiber",
-            status: "In Progress",
+            status: "Project",
             description:
                 "A cinematic 3D spaceship exploration experience featuring an immersive space environment and interactive spaceship concepts.",
             highlights: [
@@ -85,7 +85,7 @@ function MyProjects() {
 
                                 {/* Project Status */}
                                 <span
-                                    className={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4 border ${project.status === "In Progress"
+                                    className={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4 border ${project.status === "Project"
                                         ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/30"
                                         : "bg-red-500/10 text-red-400 border-red-500/30"
                                         }`}

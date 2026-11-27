@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mesImage from "../assets/MES.jpg";
+import mesImage from "../assets/MES.jpeg";
 
 function Home() {
     const text = "Eswar Saketh Maturi";
@@ -62,12 +62,20 @@ function Home() {
                         and modern frameworks to create clean and efficient digital
                         experiences.
                     </p>
+                    <p className="text-gray-400 text-center">
+                    </p>
 
                     <p>
                         Learning and building projects using python, JavaScript,
                         Tailwind CSS, PostgreSQL, React, DevOps, Git, GitHub,
                         and modern web technologies.
                     </p>
+
+                    <p>
+                        I am currently learning DSA, Python, and Networking.
+                    </p>
+
+
 
                     {/* Social Links */}
                     <div className="flex gap-6 text-3xl pt-4">
