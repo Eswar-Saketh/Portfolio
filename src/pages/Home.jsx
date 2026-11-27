@@ -49,7 +49,7 @@ function Home() {
                     </h2>
 
                     <h3 className="text-3xl font-semibold">
-                        I'm a Frontend Developer
+                        I'm a Full Stack Developer
                     </h3>
 
                     <p>
@@ -58,13 +58,13 @@ function Home() {
                     </p>
 
                     <p>
-                        I specialize in HTML, CSS, JavaScript, React, DevOps, Linux,
+                        I specialize in  JavaScript, python, React, DevOps, Linux,
                         and modern frameworks to create clean and efficient digital
                         experiences.
                     </p>
 
                     <p>
-                        Learning and building projects using HTML, CSS, JavaScript,
+                        Learning and building projects using python, JavaScript,
                         Tailwind CSS, PostgreSQL, React, DevOps, Git, GitHub,
                         and modern web technologies.
                     </p>
